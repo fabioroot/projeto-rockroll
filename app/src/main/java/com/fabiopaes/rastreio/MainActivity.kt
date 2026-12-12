@@ -54,20 +54,20 @@ class MainActivity : AppCompatActivity() {
         b.btnTest.setOnClickListener {
             if (!ensureReady()) return@setOnClickListener
             saveConfig()
-            startService(TrackingService.ACTION_TEST)
+            launchService(TrackingService.ACTION_TEST)
             toast("Teste disparado — veja a planilha em instantes")
         }
 
         b.btnStart.setOnClickListener {
             if (!ensureReady()) return@setOnClickListener
             saveConfig()
-            startService(null)
+            launchService(null)
             toast("Rastreamento iniciado")
             refreshStatus()
         }
 
         b.btnStop.setOnClickListener {
-            startService(TrackingService.ACTION_STOP)
+            launchService(TrackingService.ACTION_STOP)
             prefs.enabled = false
             toast("Rastreamento parado")
             refreshStatus()
@@ -111,7 +111,7 @@ class MainActivity : AppCompatActivity() {
         permLauncher.launch(perms.toTypedArray())
     }
 
-    private fun startService(action: String?) {
+    private fun launchService(action: String?) {
         val i = Intent(this, TrackingService::class.java)
         if (action != null) i.action = action
         ContextCompat.startForegroundService(this, i)
