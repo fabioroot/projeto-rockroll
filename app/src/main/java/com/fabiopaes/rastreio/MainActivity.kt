@@ -7,8 +7,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.widget.Toast
-import androidx.activity.result.contracts.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.fabiopaes.rastreio.databinding.ActivityMainBinding
 
@@ -17,23 +17,10 @@ class MainActivity : AppCompatActivity() {
     private lateinit var b: ActivityMainBinding
     private lateinit var prefs: Prefs
 
-    private val permLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { result ->
-        // Depois das permissões de primeiro plano, pede a localização em segundo plano.
-        val fineOk = result[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
-                hasPerm(Manifest.permission.ACCESS_FINE_LOCATION)
-        if (fineOk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-            !hasPerm(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
-        ) {
-            bgLocationLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
-        }
-        refreshStatus()
+    companion object {
+        private const val REQ_MAIN = 100
+        private const val REQ_BG = 101
     }
-
-    private val bgLocationLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestPermission()
-    ) { refreshStatus() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -108,7 +95,28 @@ class MainActivity : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             perms.add(Manifest.permission.POST_NOTIFICATIONS)
         }
-        permLauncher.launch(perms.toTypedArray())
+        ActivityCompat.requestPermissions(this, perms.toTypedArray(), REQ_MAIN)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        // Depois das permissões de primeiro plano, pede a localização em segundo plano.
+        if (requestCode == REQ_MAIN &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            hasPerm(Manifest.permission.ACCESS_FINE_LOCATION) &&
+            !hasPerm(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+        ) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION),
+                REQ_BG
+            )
+        }
+        refreshStatus()
     }
 
     private fun launchService(action: String?) {
