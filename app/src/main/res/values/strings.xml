@@ -1,0 +1,24 @@
+<resources>
+    <!-- Rastreio Antifurto — Criado por Fabio Paes -->
+    <string name="app_name">Rastreio Antifurto</string>
+
+    <string name="hint_url">URL do Web App (Apps Script)</string>
+    <string name="hint_device">Nome do aparelho (ex: Meu Galaxy)</string>
+    <string name="hint_secret">Segredo (igual ao do Apps Script)</string>
+    <string name="hint_interval">Intervalo entre envios (minutos)</string>
+
+    <string name="btn_save">Salvar configuração</string>
+    <string name="btn_test">Testar envio agora</string>
+    <string name="btn_start">Iniciar rastreamento</string>
+    <string name="btn_stop">Parar rastreamento</string>
+    <string name="btn_perms">Conceder permissões</string>
+
+    <string name="title_config">Configuração</string>
+    <string name="title_status">Status</string>
+
+    <string name="credit">Criado por Fabio Paes</string>
+
+    <string name="notif_channel_name">Serviço de rastreamento</string>
+    <string name="notif_title">Rastreio Antifurto ativo</string>
+    <string name="notif_text">Monitorando localização do aparelho</string>
+</resources>

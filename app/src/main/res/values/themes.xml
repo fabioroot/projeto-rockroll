@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Rastreio Antifurto — Criado por Fabio Paes -->
+    <style name="Theme.RastreioAntifurto" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand</item>
+        <item name="colorPrimaryVariant">@color/brand_dark</item>
+        <item name="android:statusBarColor">@color/brand_dark</item>
+    </style>
+</resources>
